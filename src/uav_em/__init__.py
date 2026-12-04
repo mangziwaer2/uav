@@ -1,3 +1,1 @@
-"""部分可观测时变电磁干扰环境中的模型辅助航路优化原型。"""
-
-__version__ = "0.1.0"
+"""Causal UAV mainline: GP warning, source/branch operators and LLM control."""

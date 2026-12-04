@@ -1,0 +1,24 @@
+{
+  "status": "passed",
+  "active_tests": 71,
+  "staged_tests": 71,
+  "staged_config_check_passed": true,
+  "current_docs_local_links_passed": true,
+  "replay_repriced_events": 38,
+  "replay_repriced_candidates": 218,
+  "portable_browser": {
+    "arms": 16,
+    "frames": 366,
+    "warnings": 38,
+    "previews": 218,
+    "original_CSS_and_800x600": true,
+    "rewind_and_world_checked": true
+  },
+  "model_calls": 0,
+  "truth_queries": 0,
+  "training_started": false,
+  "base_model_weights_included": false,
+  "venv_browser_binaries_included": false,
+  "latest_scientific_evidence_included": true,
+  "latest_adapter_optimizer_included": true
+}

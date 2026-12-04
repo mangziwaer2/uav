@@ -1,0 +1,427 @@
+[
+  {
+    "url": "https://api.openalex.org/works/https://doi.org/10.1023/A:1008202821328",
+    "status": 200,
+    "title": "Differential Evolution – A Simple and Efficient Heuristic for global Optimization over Continuous Spaces",
+    "year": 1997,
+    "biblio": {
+      "volume": "11",
+      "issue": "4",
+      "first_page": "341",
+      "last_page": "359"
+    },
+    "authors": [
+      "Rainer Storn",
+      "Kenneth V. Price"
+    ],
+    "abstract_inverted_index": null
+  },
+  {
+    "url": "https://gaussianprocess.org/gpml/",
+    "status": 200,
+    "visible_text": " \n \n   \n     Gaussian Processes for Machine Learning: Book webpage \n     \n      body {font-family: Verdana,Arial,Helvetica,sans-serif; font-size: 16px}\n     \n   \n\n   \n \n\n Gaussian Processes for Machine Learning \nCarl Edward Rasmussen and Christopher K. I. Williams \nThe MIT Press, 2006. ISBN 0-262-18253-X.\n \n\n \n \n \n \n \n    \n \n   \n     \n      \n    [  Contents \n    |  Software \n    |  Datasets \n |  Errata  \n |  Authors  \n |  Order  \n ]\n   \n   \n     \n\n  Gaussian processes (GPs) provide a principled, practical, probabilistic\napproach to learning in kernel machines. GPs have received increased attention\nin the machine-learning community over the past decade, and this book provides\na long-needed systematic and unified treatment of theoretical and practical\naspects of GPs in machine learning. The treatment is comprehensive and\nself-contained, targeted at researchers and students in machine learning and\napplied statistics. \n\n  The book deals with the supervised-learning problem for both regression and\nclassification, and includes detailed algorithms. A wide variety of covariance\n(kernel) functions are presented and their properties discussed. Model\nselection is discussed both from a Bayesian and a classical perspective. Many\nconnections to other well-known techniques from machine learning and statistics\nare discussed, including support-vector machines, neural networks, splines,\nregularization networks, relevance vector machines and others. Theoretical\nissues including learning curves and the PAC-Bayesian framework are treated,\nand several approximation methods for learning with large datasets are\ndiscussed. The book contains illustrative examples and exercises, and code and\ndatasets are available on the Web. Appendixes provide mathematical background\nand a discussion of Gaussian Markov processes. \n\n The book is available for  download  in electronic\nformat. \n\n The book was awarded the\n2009  DeGroot\n  Prize  of the  International Society for Bayesian Analysis . \n\n     \n    \n   \nThis page was most recently updated by  Carl Edward Rasmussen  on April 1st, 2022. \n\n \n    \n  \n   \");//-->\n   \n \n\n   \n\n   \n \n"
+  },
+  {
+    "url": "https://api.openalex.org/works/https://doi.org/10.1109/GLOBECOM59602.2025.11431969",
+    "status": 200,
+    "title": "Cellular-Connected UAV Path Planning on Radio Maps: LLMs Enhanced Approach",
+    "year": 2025,
+    "biblio": {
+      "volume": null,
+      "issue": null,
+      "first_page": "6220",
+      "last_page": "6225"
+    },
+    "authors": [
+      "Xuetong Pei",
+      "Fuyuan Ma",
+      "Shutong Wang",
+      "Zesheng Wang",
+      "Wenrui Ding",
+      "Yufeng Wang"
+    ],
+    "abstract_inverted_index": {
+      "In": [
+        0
+      ],
+      "this": [
+        1
+      ],
+      "paper,": [
+        2
+      ],
+      "we": [
+        3
+      ],
+      "propose": [
+        4
+      ],
+      "a": [
+        5,
+        15,
+        82,
+        96,
+        144
+      ],
+      "large": [
+        6
+      ],
+      "language": [
+        7
+      ],
+      "models": [
+        8
+      ],
+      "(LLMs)": [
+        9
+      ],
+      "enhanced": [
+        10
+      ],
+      "path": [
+        11,
+        28,
+        32,
+        97,
+        127
+      ],
+      "planning": [
+        12,
+        29
+      ],
+      "framework": [
+        13,
+        122
+      ],
+      "for": [
+        14
+      ],
+      "cellular-connected": [
+        16
+      ],
+      "unmanned": [
+        17
+      ],
+      "aerial": [
+        18
+      ],
+      "vehicle": [
+        19
+      ],
+      "(UAV),": [
+        20
+      ],
+      "which": [
+        21,
+        98
+      ],
+      "can": [
+        22,
+        65,
+        99
+      ],
+      "significantly": [
+        23
+      ],
+      "improve": [
+        24
+      ],
+      "the": [
+        25,
+        42,
+        57,
+        71,
+        88,
+        104,
+        113,
+        126,
+        140
+      ],
+      "efficiency": [
+        26
+      ],
+      "of": [
+        27,
+        45,
+        139
+      ],
+      "without": [
+        30
+      ],
+      "sacrificing": [
+        31
+      ],
+      "quality.": [
+        33
+      ],
+      "The": [
+        34
+      ],
+      "ray": [
+        35
+      ],
+      "tracing": [
+        36
+      ],
+      "model": [
+        37
+      ],
+      "is": [
+        38,
+        60,
+        92
+      ],
+      "used": [
+        39
+      ],
+      "to": [
+        40,
+        94
+      ],
+      "generate": [
+        41
+      ],
+      "radio": [
+        43,
+        58
+      ],
+      "map": [
+        44,
+        59
+      ],
+      "UAV": [
+        46,
+        105
+      ],
+      "cellular": [
+        47
+      ],
+      "connectivity": [
+        48
+      ],
+      "from": [
+        49
+      ],
+      "real-world": [
+        50
+      ],
+      "geospatial": [
+        51
+      ],
+      "data.": [
+        52
+      ],
+      "By": [
+        53
+      ],
+      "introducing": [
+        54
+      ],
+      "quadtree-assisted": [
+        55
+      ],
+      "representation,": [
+        56
+      ],
+      "formatted": [
+        61
+      ],
+      "into": [
+        62
+      ],
+      "prompts": [
+        63
+      ],
+      "that": [
+        64,
+        118,
+        128
+      ],
+      "be": [
+        66
+      ],
+      "understood": [
+        67
+      ],
+      "by": [
+        68
+      ],
+      "LLMs,": [
+        69
+      ],
+      "bridging": [
+        70
+      ],
+      "gap": [
+        72
+      ],
+      "between": [
+        73,
+        103
+      ],
+      "simplified": [
+        74
+      ],
+      "obstacle": [
+        75
+      ],
+      "environments": [
+        76
+      ],
+      "and": [
+        77,
+        87,
+        106,
+        136,
+        149
+      ],
+      "realistic": [
+        78
+      ],
+      "electromagnetic": [
+        79
+      ],
+      "environments.": [
+        80
+      ],
+      "Meanwhile,": [
+        81
+      ],
+      "combined": [
+        83
+      ],
+      "approach": [
+        84
+      ],
+      "using": [
+        85
+      ],
+      "LLMs": [
+        86
+      ],
+      "graph-based": [
+        89
+      ],
+      "search": [
+        90
+      ],
+      "method": [
+        91
+      ],
+      "employed": [
+        93
+      ],
+      "find": [
+        95
+      ],
+      "guarantee": [
+        100
+      ],
+      "reliable": [
+        101
+      ],
+      "connections": [
+        102
+      ],
+      "its": [
+        107
+      ],
+      "associated": [
+        108
+      ],
+      "ground": [
+        109
+      ],
+      "base": [
+        110
+      ],
+      "station": [
+        111
+      ],
+      "throughout": [
+        112
+      ],
+      "flight.": [
+        114
+      ],
+      "Simulation": [
+        115
+      ],
+      "results": [
+        116
+      ],
+      "demonstrate": [
+        117
+      ],
+      "our": [
+        119
+      ],
+      "proposed": [
+        120
+      ],
+      "LLM-enhanced": [
+        121
+      ],
+      "not": [
+        123
+      ],
+      "only": [
+        124
+      ],
+      "finds": [
+        125
+      ],
+      "guarantees": [
+        129
+      ],
+      "communication": [
+        130
+      ],
+      "quality,": [
+        131
+      ],
+      "but": [
+        132
+      ],
+      "also": [
+        133
+      ],
+      "addresses": [
+        134
+      ],
+      "computational": [
+        135
+      ],
+      "memory": [
+        137
+      ],
+      "limitations": [
+        138
+      ],
+      "conventional": [
+        141
+      ],
+      "method,": [
+        142
+      ],
+      "with": [
+        143
+      ],
+      "significant": [
+        145
+      ],
+      "reduction": [
+        146
+      ],
+      "in": [
+        147
+      ],
+      "operations": [
+        148
+      ],
+      "storage.": [
+        150
+      ]
+    }
+  }
+]

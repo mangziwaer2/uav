@@ -1,17 +1,9 @@
-"""几何与时变干扰真值；策略只接收当前位置带噪总功率。"""
-
+"""Known 2.5D geometry and public measurement record."""
 from __future__ import annotations
-
 from dataclasses import dataclass
-import math
-
 import numpy as np
-
-from .config import MapConfig, ProjectConfig
-from .propagation import PropagationModel, source_received_dbm
+from .config import MapConfig
 from .buildings import Building
-
-
 @dataclass(frozen=True)
 class Measurement:
     """位置m、时间s、含噪总功率dBm；不是远处场的直接测量。"""
@@ -86,51 +78,3 @@ class Geometry:
     def grid(self) -> np.ndarray:
         columns, rows = np.meshgrid(np.arange(self.config.columns), np.arange(self.config.rows))
         return np.stack((columns, rows), axis=-1) * self.config.resolution_m
-
-
-class ElectromagneticWorld:
-    """真值仅供传感器、执行评价和回放使用，规划器不接收本对象。"""
-
-    def __init__(self, config: ProjectConfig):
-        config.validate()
-        self.config = config
-        self.geometry = Geometry(config.map, config.aircraft.clearance_m, config.aircraft.altitude_m,
-                                 config.aircraft.vertical_clearance_m)
-        self.propagation = PropagationModel.from_config(config)
-        if not self.geometry.free(config.map.start_m) or not self.geometry.free(config.map.goal_m):
-            raise ValueError("start or goal intersects geometry or is outside map")
-        self.random = np.random.default_rng(config.seed)
-        if config.sensor.mode != "power_only":
-            raise ValueError("current environment supports point power sensing only")
-
-    def _active_fields(self, time_seconds: float):
-        for index, item in enumerate(self.config.electromagnetic.fields):
-            if item["start_seconds"] <= time_seconds < item["end_seconds"]:
-                center = np.asarray(item["center_m"]) + np.asarray(item["velocity_mps"]) * (
-                    time_seconds - item["start_seconds"])
-                yield index, center, item
-
-    def source_positions_for_evaluation(self, time_seconds: float) -> list[dict]:
-        """仅供研究者回放的真实源位置；不进入观测、地图估计或模型上下文。"""
-        return [{"id": f"S{index + 1}", "position_m": center.tolist()}
-                for index, center, _ in self._active_fields(time_seconds)]
-
-    def truth(self, points, time_seconds: float):
-        """合成总干扰功率，dBm；背景和各源在线性毫瓦域叠加，无服务站。"""
-        points = np.asarray(points, dtype=float)
-        electromagnetic = self.config.electromagnetic
-        interference = np.full(points.shape[:-1], 10 ** (electromagnetic.background_dbm / 10))
-        for _, center, item in self._active_fields(time_seconds):
-            interference += 10 ** (source_received_dbm(points, center, item, self.config, self.propagation) / 10)
-        result = 10 * np.log10(interference)
-        return float(result) if result.ndim == 0 else result
-
-    def observe(self, position, time_seconds: float) -> Measurement:
-        """当前位置总功率点测，不返回方位、源数或周围功率。"""
-        if not self.geometry.free(position) or not math.isfinite(time_seconds) or time_seconds < 0:
-            raise ValueError("invalid sensor position or time")
-        measured = self.truth(position, time_seconds) + self.random.normal(
-            0.0, self.config.electromagnetic.measurement_noise_db)
-        if not math.isfinite(measured):
-            raise ValueError("nonfinite observation")
-        return Measurement(tuple(float(value) for value in position), float(time_seconds), float(measured))

@@ -1,7 +1,5 @@
-# 结果入口
+# 当前唯一展开输出
 
-从 [index.html](index.html) 打开 [E2 局部动态干扰双图](passive_local_hotspots_E2_20261124/index.html) 和 E1 两场完整分岔双图。两项试跑均已关闭；合同、请求、回执与结果保留在各自目录。
+[最新回放](index.html) · [新增到达002](rl4b_balanced_002_review/positive_case.html) · [P15报告](rl4b_balanced_002_review/README.md)
 
-B0–P8 的回放和派生审计已整目录移入 [历史归档](research_archive/passive_pre_e1/index.html)，早期 `interference_*` 原件仍在 `research_archive/runs/`。旧合同在 `research_archive/docs/`，旧导航与方法快照在 `research_archive/passive_pre_e1/notes/`；内部历史路径与下一步不作为活动入口。
-
-当前路线与开新预算前的要求见[交接](../docs/AGENT_HANDOFF.md)。
+只展开P15科学/回放：6更新28回合，16评估，到达1/4→2/4，共同成功J+11.397%，无项目SFT/在线教师。P12–P14和整理前源码/文档原件已逐字节核验压入assets/history/mainline_cleanup_20261204.tar.xz，失败不删，见[基线摘要](../assets/history/baselines.md)。模型/优化器和最新原始证据保留。

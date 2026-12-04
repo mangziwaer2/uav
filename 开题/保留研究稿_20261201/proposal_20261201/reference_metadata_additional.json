@@ -1,0 +1,254 @@
+[
+  {
+    "id": "10.1109/TSSC.1968.300136",
+    "source": "https://api.crossref.org/works/10.1109/TSSC.1968.300136",
+    "status": 200,
+    "title": [
+      "A Formal Basis for the Heuristic Determination of Minimum Cost Paths"
+    ],
+    "authors": [
+      {
+        "given": "Peter",
+        "family": "Hart",
+        "sequence": "first",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "given": "Nils",
+        "family": "Nilsson",
+        "sequence": "additional",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "given": "Bertram",
+        "family": "Raphael",
+        "sequence": "additional",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      }
+    ],
+    "published": {
+      "date-parts": [
+        [
+          1968
+        ]
+      ]
+    },
+    "container": [
+      "IEEE Transactions on Systems Science and Cybernetics"
+    ],
+    "volume": "4",
+    "issue": "2",
+    "page": "100-107",
+    "url": "https://doi.org/10.1109/tssc.1968.300136"
+  },
+  {
+    "id": "10.7551/mitpress/3206.001.0001",
+    "source": "https://api.crossref.org/works/10.7551/mitpress/3206.001.0001",
+    "status": 200,
+    "title": [
+      "Gaussian Processes for Machine Learning"
+    ],
+    "authors": [
+      {
+        "given": "Carl Edward",
+        "family": "Rasmussen",
+        "sequence": "first",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "given": "Christopher K. I.",
+        "family": "Williams",
+        "sequence": "additional",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      }
+    ],
+    "published": {
+      "date-parts": [
+        [
+          2005,
+          11,
+          23
+        ]
+      ]
+    },
+    "container": [],
+    "volume": null,
+    "issue": null,
+    "page": null,
+    "url": "https://doi.org/10.7551/mitpress/3206.001.0001"
+  },
+  {
+    "id": "10.1016/j.ejor.2020.07.063",
+    "source": "https://api.crossref.org/works/10.1016/j.ejor.2020.07.063",
+    "status": 200,
+    "title": [
+      "Machine learning for combinatorial optimization: A methodological tour d’horizon"
+    ],
+    "authors": [
+      {
+        "given": "Yoshua",
+        "family": "Bengio",
+        "sequence": "first",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "given": "Andrea",
+        "family": "Lodi",
+        "sequence": "additional",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "given": "Antoine",
+        "family": "Prouvost",
+        "sequence": "additional",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      }
+    ],
+    "published": {
+      "date-parts": [
+        [
+          2021,
+          4
+        ]
+      ]
+    },
+    "container": [
+      "European Journal of Operational Research"
+    ],
+    "volume": "290",
+    "issue": "2",
+    "page": "405-421",
+    "url": "https://doi.org/10.1016/j.ejor.2020.07.063"
+  },
+  {
+    "id": "2309.03409",
+    "source": "https://export.arxiv.org/api/query?id_list=2309.03409",
+    "status": 200,
+    "title": "Large Language Models as Optimizers",
+    "authors": [
+      "Chengrun Yang",
+      "Xuezhi Wang",
+      "Yifeng Lu",
+      "Hanxiao Liu",
+      "Quoc V. Le",
+      "Denny Zhou",
+      "Xinyun Chen"
+    ],
+    "published": "2023-09-07T00:07:15Z",
+    "journal_ref": null,
+    "doi": null,
+    "url": "http://arxiv.org/abs/2309.03409v3",
+    "abstract": "Optimization is ubiquitous. While derivative-based algorithms have been powerful tools for various problems, the absence of gradient imposes challenges on many real-world applications. In this work, we propose Optimization by PROmpting (OPRO), a simple and effective approach to leverage large language models (LLMs) as optimizers, where the optimization task is described in natural language. In each optimization step, the LLM generates new solutions from the prompt that contains previously generated solutions with their values, then the new solutions are evaluated and added to the prompt for the next optimization step. We first showcase OPRO on linear regression and traveling salesman problems, then move on to our main application in prompt optimization, where the goal is to find instructions that maximize the task accuracy. With a variety of LLMs, we demonstrate that the best prompts optimized by OPRO outperform human-designed prompts by up to 8% on GSM8K, and by up to 50% on Big-Bench Hard tasks. Code at https://github.com/google-deepmind/opro."
+  },
+  {
+    "id": "1810.00825",
+    "source": "https://export.arxiv.org/api/query?id_list=1810.00825",
+    "status": 200,
+    "title": "Set Transformer: A Framework for Attention-based Permutation-Invariant Neural Networks",
+    "authors": [
+      "Juho Lee",
+      "Yoonho Lee",
+      "Jungtaek Kim",
+      "Adam R. Kosiorek",
+      "Seungjin Choi",
+      "Yee Whye Teh"
+    ],
+    "published": "2018-10-01T17:10:03Z",
+    "journal_ref": null,
+    "doi": null,
+    "url": "http://arxiv.org/abs/1810.00825v3",
+    "abstract": "Many machine learning tasks such as multiple instance learning, 3D shape recognition, and few-shot image classification are defined on sets of instances. Since solutions to such problems do not depend on the order of elements of the set, models used to address them should be permutation invariant. We present an attention-based neural network module, the Set Transformer, specifically designed to model interactions among elements in the input set. The model consists of an encoder and a decoder, both of which rely on attention mechanisms. In an effort to reduce computational complexity, we introduce an attention scheme inspired by inducing point methods from sparse Gaussian process literature. It reduces the computation time of self-attention from quadratic to linear in the number of elements in the set. We show that our model is theoretically attractive and we evaluate it on a range of tasks, demonstrating the state-of-the-art performance compared to recent methods for set-structured data."
+  },
+  {
+    "id": "2005.14165",
+    "source": "https://export.arxiv.org/api/query?id_list=2005.14165",
+    "status": 200,
+    "title": "Language Models are Few-Shot Learners",
+    "authors": [
+      "Tom B. Brown",
+      "Benjamin Mann",
+      "Nick Ryder",
+      "Melanie Subbiah",
+      "Jared Kaplan",
+      "Prafulla Dhariwal",
+      "Arvind Neelakantan",
+      "Pranav Shyam",
+      "Girish Sastry",
+      "Amanda Askell",
+      "Sandhini Agarwal",
+      "Ariel Herbert-Voss",
+      "Gretchen Krueger",
+      "Tom Henighan",
+      "Rewon Child",
+      "Aditya Ramesh",
+      "Daniel M. Ziegler",
+      "Jeffrey Wu",
+      "Clemens Winter",
+      "Christopher Hesse",
+      "Mark Chen",
+      "Eric Sigler",
+      "Mateusz Litwin",
+      "Scott Gray",
+      "Benjamin Chess",
+      "Jack Clark",
+      "Christopher Berner",
+      "Sam McCandlish",
+      "Alec Radford",
+      "Ilya Sutskever",
+      "Dario Amodei"
+    ],
+    "published": "2020-05-28T17:29:03Z",
+    "journal_ref": null,
+    "doi": null,
+    "url": "http://arxiv.org/abs/2005.14165v4",
+    "abstract": "Recent work has demonstrated substantial gains on many NLP tasks and benchmarks by pre-training on a large corpus of text followed by fine-tuning on a specific task. While typically task-agnostic in architecture, this method still requires task-specific fine-tuning datasets of thousands or tens of thousands of examples. By contrast, humans can generally perform a new language task from only a few examples or from simple instructions - something which current NLP systems still largely struggle to do. Here we show that scaling up language models greatly improves task-agnostic, few-shot performance, sometimes even reaching competitiveness with prior state-of-the-art fine-tuning approaches. Specifically, we train GPT-3, an autoregressive language model with 175 billion parameters, 10x more than any previous non-sparse language model, and test its performance in the few-shot setting. For all tasks, GPT-3 is applied without any gradient updates or fine-tuning, with tasks and few-shot demonstrations specified purely via text interaction with the model. GPT-3 achieves strong performance on many NLP datasets, including translation, question-answering, and cloze tasks, as well as several tasks that require on-the-fly reasoning or domain adaptation, such as unscrambling words, using a novel word in a sentence, or performing 3-digit arithmetic. At the same time, we also identify some datasets where GPT-3's few-shot learning still struggles, as well as some datasets where GPT-3 faces methodological issues related to training on large web corpora. Finally, we find that GPT-3 can generate samples of news articles which human evaluators have difficulty distinguishing from articles written by humans. We discuss broader societal impacts of this finding and of GPT-3 in general."
+  }
+]

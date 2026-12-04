@@ -1,0 +1,27 @@
+{
+  "template_sha256": "c73d5c033fe94aa970fbd07e96520622a9a2764e4f6e44b34c7e15c24b675664",
+  "template_unchanged": true,
+  "output_docx_sha256": "9bb29a9fdcb63bc0ec842c0a2eedf0b6544b9d765e03675f151e3706e345fc08",
+  "title": "复杂电磁环境下大语言模型辅助的无人机动态路径规划方法研究",
+  "basis_body_nonwhitespace_characters": 2265,
+  "basis_body_cjk_characters": 1975,
+  "research_total_cjk_characters": 5157,
+  "references": 12,
+  "package_parts": 19,
+  "unchanged_non_document_parts": 18,
+  "approval_table_xml_unchanged": true,
+  "raw_approval_xml_byte_identical": true,
+  "table_count": 5,
+  "modified_research_tables": 4,
+  "research_table_long_rows_split_for_continuation": true,
+  "changed_original_template": false,
+  "personal_information": "Unknown items explicitly marked pending; degree/cultivation/source checkboxes not selected",
+  "approvals": "All original tutor, committee and college comments, dates and signatures retained blank",
+  "rendering": "OOXML/package/content checks passed; HTML is a reading preview, not actual Word/LibreOffice layout rendering",
+  "scientific_actions": {
+    "model_calls": 0,
+    "new_flights": 0,
+    "training": 0,
+    "new_truth_queries": 0
+  }
+}
