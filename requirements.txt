@@ -1,8 +1,0 @@
-numpy>=1.26,<3
-scipy>=1.11,<2
-pytest>=8,<10
-torch>=2.7
-transformers>=4.54,<5
-accelerate>=1.6,<2
-peft>=0.15,<0.22
-playwright>=1.50,<2
