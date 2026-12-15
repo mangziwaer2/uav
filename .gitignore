@@ -4,12 +4,17 @@ __pycache__/
 .venv/
 venv/
 /temp/*
+tests/
+tools/
 !/temp/README.md
 !/temp/debug_full_pipeline.py
 !/temp/debug_full_pipeline.md
 /outputs/*
 !/outputs/README.md
 !/outputs/index.html
+!/outputs/development/
+/outputs/development/*
+!/outputs/development/index.html
 !/outputs/research_archive/
 /outputs/research_archive/*
 !/outputs/research_archive/docs/

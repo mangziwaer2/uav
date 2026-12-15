@@ -1,1 +1,25 @@
+<<<<<<< HEAD
 <!doctype html><html lang="zh-CN"><meta charset="utf-8"><title>当前主线回放</title><main><h1>4B训练前后配对回放</h1><p>P15直接RL完成：6次更新、28回合；四场开发到达1/4→2/4，共同成功场T+I增加11.4%。是有限到达改善，未同时优化代价；所有失败保留。</p><p><a id="current-replay" href="rl4b_balanced_002_review/combined.html">最新训练后回放</a> · <a id="positive-case" href="rl4b_balanced_002_review/positive_case.html">新增到达样例002</a> · <a href="rl4b_balanced_002_review/index.html?arm=base_4b">训练前4B</a> · <a href="rl4b_balanced_002_review/index.html?arm=numeric_gp">强数值GP</a> · <a href="rl4b_balanced_002_review/index.html?arm=numeric_world">强数值world</a></p><p><a href="rl4b_balanced_002_review/README.md">结果与审计</a> · <a href="../assets/history/baselines.md">首轮P14退化</a> · <a href="../assets/history/baselines.md">P13接口对照</a> · <a href="../docs/RUNNING.md">如何启动</a> · <a href="../docs/AGENT_HANDOFF.md">交接</a></p></main></html>
+=======
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>UAV回放目录</title>
+<style>body{font:17px/1.8 system-ui;max-width:950px;margin:32px auto;padding:0 20px}a{color:#1766ad}td,th{padding:8px;border:1px solid #ccd5df;text-align:left}table{border-collapse:collapse}</style>
+<h1>UAV回放目录</h1>
+<p><a href="../docs/AGENT_HANDOFF.md">当前交接</a> · <a href="../docs/method.md">方法</a>。以下批次均已关闭。</p>
+<h2>RP3 · 最新三场配对</h2>
+<p>六臂均合法到达。Δ=LLM−N，平均T+Q上升8.75；未证明稳定LLM增量。</p>
+<table><tr><th>同期双图</th><th>N T+Q</th><th>LLM T+Q</th><th>Δ</th></tr>
+<tr><td><a href="passive_repair_RP3_20261126/RP3-01/flight/replay.html">单侧建筑</a></td><td>35.17</td><td>33.62</td><td>−1.55</td></tr>
+<tr><td><a href="passive_repair_RP3_20261126/RP3-02/flight/replay.html">横跨单楼</a></td><td>43.84</td><td>18.39</td><td>−25.45</td></tr>
+<tr><td><a href="passive_repair_RP3_20261126/RP3-03/flight/replay.html">错列双楼</a></td><td>21.54</td><td>74.79</td><td>+53.25</td></tr></table>
+<p><a href="passive_repair_RP3_20261126/index.html">本批入口</a> · <a href="passive_repair_RP3_20261126/findings.md">失败诊断</a> · <a href="passive_repair_RP3_20261126/audit.json">原件审计</a></p>
+<h2>较早证据</h2><ul>
+<li><a href="passive_repair_RP2_20261126/RP2-01/flight/replay.html">RP2原停飞双图</a>：接收器误拒，LLM在2秒停止，无配对差值；<a href="passive_repair_RP2_20261126/false_rejection_audit.json">误拒审计</a>。</li>
+<li>RP1六臂合法到达：<a href="passive_repair_RP1_20261126/RP1-01/flight/replay.html">单侧建筑 −21.49</a> · <a href="passive_repair_RP1_20261126/RP1-02/flight/replay.html">横跨单楼 −12.55</a> · <a href="passive_repair_RP1_20261126/RP1-03/flight/replay.html">错列双楼 +1.89</a>；<a href="passive_repair_RP1_20261126/findings.md">分析</a>。</li>
+<li><a href="passive_branch_event_E3_20261124/replay.html">E3双图</a>：N到达，LLM转交故障停飞，无配对差值。</li>
+<li><a href="passive_local_hotspots_E2_20261124/index.html">E2双图</a>：两臂同轨到达，无LLM增量。</li>
+<li>E1双图：<a href="passive_event_choice_E1_20261124/replay_43621.html">43621</a> · <a href="passive_event_choice_E1_20261124/replay_43641.html">43641</a>，两臂同轨。</li>
+<li><a href="equivalent_prediction_EP1_20261126/index.html">EP1静止预测</a> · <a href="equivalent_prediction_EP1_20261126/audit.md">停止审计</a>：冻结模型无通道，零有效回答。</li>
+<li><a href="model_calibration_MC1_20261126/audit.html">MC1完整账本</a> · <a href="model_calibration_MC1_20261126/index.html">四表静止预测</a>：旧网关额度不足，12次完整拒绝、1次中断，零有效回答。</li>
+</ul><p><a href="development/index.html">开发夹具（非试飞）</a> · <a href="research_archive/passive_pre_e1/index.html">历史回放</a> · <a href="research_archive/handoff_compaction_20261126.zip">旧文档ZIP</a></p></html>
+>>>>>>> ed87dfe48c55a759aeaa10ca66c248bd5f2904bc
