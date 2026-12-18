@@ -41,7 +41,7 @@ def prepare(root):
              actor_timeout_s=240, actor_requests=2, objective='T+I'))
 
 
-def fly(folder, public, spec, arm, planner=decide):
+def fly(folder, public, spec, arm, planner=decide, *, controller=None):
     folder.mkdir(exist_ok=arm=='guided')
     clock=time.perf_counter()
     world=RadioWorld(spec)
@@ -69,7 +69,9 @@ def fly(folder, public, spec, arm, planner=decide):
         points.append(dict(t=t,received=t,xy=xy,dbm=truth+noise))
         model=Belief(points,t)
         warn=model.warning(motion)
-        if (arm!='fixed' and online and len(points)>=5 and xy[0]<mid and
+        if controller is not None:
+            motion=controller.step(public,geo,model,points,motion,length,warn,events,online)
+        elif (arm!='fixed' and online and len(points)>=5 and xy[0]<mid and
             len(events)<12 and (warn['alert'] if not events else arm not in ('divert','once'))):
             motion,node=planner(public,geo,arm,model,points,motion,length,warn,events,actor)
             events.append(node)
@@ -79,6 +81,8 @@ def fly(folder, public, spec, arm, planner=decide):
               wall_s=time.perf_counter()-clock,initial=public['initial'])
     if actor:
         data.update(actor.details())
+    if controller is not None:
+        data.update(controller.details())
     metrics=accounting(data)
     metrics.update(initial_side=side(public['initial'],public),
                    actual_side=side([r['xy'] for r in track],public),
@@ -123,7 +127,10 @@ def audit(folder, public, spec):
         node=events[t]
         assert node['t_received']==t and node['dbm']==history[-1]['dbm'] and r['online']
         if node['node']==0:
-            assert node['warning']['alert']
+            if 'delay_s' in data:
+                assert data['requests'][0]['warning']['alert']
+            else:
+                assert node['warning']['alert']
         else:
             parent=data['events'][node['node']-1]
             assert node['parent']==parent['node'] and node['parent_choice']==parent['chosen']['id']

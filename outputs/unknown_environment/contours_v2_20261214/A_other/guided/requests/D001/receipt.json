@@ -1,0 +1,1 @@
+{"answer":{"choice":["south","north"],"reason":"权重最高的屋顶代表峰靠近北路，北路还贴近北侧候选峰。南路虽多耗3.99秒，仍值得优先核算功率积分降幅。","shape":"圆形权重最高，仍有明显形状不确定性","trend":"以平稳为主，未来3秒等功率半轴略增"},"choice":["south","north"],"elapsed_s":238.487811088562,"raw_sha":"20e519f0b20670c82cf664a608b76e852342cbd46393a54955c61dbd7dddbc23","request":1,"timeout":false,"utc":"2026-12-14T06:33:15Z","valid":true}

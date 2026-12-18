@@ -15,6 +15,17 @@ OPENBLAS_NUM_THREADS=1 .venv/bin/python run.py contour-review contours_v2_202612
 
 gp-review 对固定航线计算 GP 和位置先验对照。contour-review 依次生成双图、历史诊断及圆形对照。依赖原归档输入和核心估计器指纹。复算旧结果时保留原冻结实现，不要重写指纹。
 
+## 固定时延对照
+
+现有 [18 份回放](../outputs/unknown_environment/fork_delay_v1_20261215/README.md) 和 [实验说明](planning_delay.md)。复跑时用新的目录名，三组均使用全候选数值融合，无需模型。audit 会与 contours_v2_20261214 的六场 blend 轨迹核对，并从各次发出请求时的点测重算候选。
+
+```bash
+OPENBLAS_NUM_THREADS=1 .venv/bin/python run.py delay delay_new --stage prepare
+OPENBLAS_NUM_THREADS=1 .venv/bin/python run.py delay delay_new --stage numeric
+OPENBLAS_NUM_THREADS=1 .venv/bin/python run.py delay delay_new --stage audit
+OPENBLAS_NUM_THREADS=1 .venv/bin/python run.py delay delay_new --stage render
+```
+
 ## 新航次
 
 ```bash

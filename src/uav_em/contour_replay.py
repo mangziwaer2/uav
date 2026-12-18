@@ -41,6 +41,10 @@ def gif_name(arm, previous):
     return (PREVIOUS_FILES if previous else CURRENT_FILES)[arm]+'.gif'
 
 
+def delay_name(seconds):
+    return f'GP等效源融合_时延{seconds}s.gif'
+
+
 def observation_color(dbm):
     return tuple(round(np.interp(dbm,[-96,-90,-85,-80,-75,-70,-65],ch)) for ch in COLORS.T)
 
@@ -110,6 +114,13 @@ def pair(public,f,r,left,right,sites):
             for pt in f['points']:
                 if pt['received']<=t:
                     dot(xy(pt['xy']),5,observation_color(pt['dbm']))
+            if 'delay_s' in f:
+                version=sum(e['changed'] for e in events)
+                waiting=[q for q in f['requests'] if q['sent']<=t<q['due'] and q['version']==version]
+                if waiting:
+                    x,y=xy(waiting[0]['xy'])
+                    for radius,color,width in ((10,NAVY,5),(9,'#ff9235',3)):
+                        pen.ellipse((x-radius,y-radius,x+radius,y+radius),outline=color,width=width)
         dot(xy([110.,50.]),7,'#5ee39e')
         dot(xy(r['xy']),7,'#37d3f1' if r['online'] else '#ff5050')
     return im
@@ -123,7 +134,8 @@ def render(public,spec,sources,dest,previous):
         out=dest/source.name
         out.mkdir(exist_ok=True,parents=True)
         f=read(source/'flight.json')
-        target=out/gif_name(f['arm'],previous)
+        delayed='delay_s' in f
+        target=out/(delay_name(f['delay_s']) if delayed else gif_name(f['arm'],previous))
         if target.exists():
             continue
         kind=('radial' if f['arm']=='radial' else 'old') if previous else 'bank'
@@ -145,7 +157,14 @@ def render(public,spec,sources,dest,previous):
                     im.save(stream,format='PNG')
             frames.append(im.quantize(256,method=Image.Quantize.FASTOCTREE,
                                       dither=Image.Dither.NONE))
-            delays.append(720 if t in nodes else 160)
+            if delayed:
+                # Preserve relative flight times, including the interval before delivery.
+                if len(frames)>1:
+                    delays[-1]=max(10, round((t-last_t)*60)*10)
+                last_t=t
+                delays.append(300)
+            else:
+                delays.append(720 if t in nodes else 160)
         delays[-1]=1550
         with target.open('xb') as stream:
             frames[0].save(stream,format='GIF',loop=0,duration=delays,save_all=True,

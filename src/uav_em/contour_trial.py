@@ -55,26 +55,37 @@ def shortlist(bank, public, motion, options, arm, actor, first):
     return sorted(kept),result,cost
 
 
+def score_segment(belief, bank, motion, start, end, arm):
+    """Price a motion interval on the original observation clock."""
+    now=belief.now
+    grid=np.unique(np.r_[np.arange(start,end,.25),np.clip(now+8.,start,end),end])
+    t=(grid[:-1]+grid[1:])/2
+    xy=np.array([motion.state(s)[0] for s in t])
+    ds=np.diff(grid)
+    power=bank.exposure(xy,t-now)
+    if arm!='source':
+        power=.5*(power+belief.predict(np.c_[xy,t])[2])
+    win=grid[1:]<=now+8.
+    return dict(time=end-start,window_I=float(ds[win]@power[win]),
+                tail_I=float(ds[~win]@power[~win]),predicted_T_I=float(end-start+ds@power))
+
+
+def score_options(public, belief, bank, options, ids, start, arm):
+    scored=[]
+    for j,i in enumerate(ids):
+        label,m=options[i]
+        route=m.suffix(start)
+        scored.append(dict(id=j,source_id=i,family=label,xy=route,channel=side(route,public),
+                           **score_segment(belief,bank,m,start,m.end_s,arm)))
+    return scored
+
+
 def plan(public, geo, arm, belief, points, motion, length, warn, events, actor=None):
     now=belief.now
     options,rejected=expand(public,geo,motion,now,length)
     bank=Bank(public,points,now)
     ids,proposal,coarse=shortlist(bank,public,motion,options,arm,actor,not events)
-    scored=[]
-    for j,i in enumerate(ids):
-        label,m=options[i]
-        grid=np.unique(np.r_[np.arange(now,m.end_s,.25),min(m.end_s,now+8.),m.end_s])
-        t=(grid[:-1]+grid[1:])/2
-        xy=np.array([m.state(s)[0] for s in t])
-        ds=np.diff(grid)
-        power=bank.exposure(xy,t-now)
-        if arm!='source':
-            power=.5*(power+belief.predict(np.c_[xy,t])[2])
-        win=grid[1:]<=now+8.
-        route=m.suffix(now)
-        scored.append(dict(id=j,source_id=i,family=label,xy=route,channel=side(route,public),
-                     time=m.end_s-now,window_I=float(ds[win]@power[win]),
-                     tail_I=float(ds[~win]@power[~win]),predicted_T_I=float(m.end_s-now+ds@power)))
+    scored=score_options(public,belief,bank,options,ids,now,arm)
     best=min(scored,key=lambda r:r['predicted_T_I'])
     previous=events[-1] if events else None
     return options[best['source_id']][1],dict(now=now,parent=previous['node'] if previous else None,
@@ -85,7 +96,7 @@ def plan(public, geo, arm, belief, points, motion, length, warn, events, actor=N
           generated=len(options),coarse_cost=coarse,bank_queries=bank.calls)
 
 
-def prepare(root):
+def prepare(root, *, protocol=None):
     root.mkdir()
     parent=read(PARENT/'registration.json')
     hashes={}
@@ -110,9 +121,10 @@ def prepare(root):
                 stream.write(data)
         for path in (PARENT/case).glob('*/flight.json'):
             archived[str(path.relative_to(PARENT))]=digest(path.read_bytes())
+    if protocol is None:
+        protocol=dict(methods=ARMS,actor_cases=PROBES,deadline=240,per_case_calls=1)
     write(root/'registration.json',dict(t=utc(),files=hashes,inputs=parent['inputs'],
-             archived=archived,methods=ARMS,actor_cases=PROBES,trigger='original GP only',
-             cutoff_dbm=-80,deadline=240,per_case_calls=1,objective='T+I'))
+             archived=archived,trigger='original GP only',cutoff_dbm=-80,objective='T+I',**protocol))
 
 
 def check_field(public,spec,f,include_radial=False):
@@ -146,12 +158,7 @@ def check_field(public,spec,f,include_radial=False):
     return results
 
 
-def run(run_id,stage):
-    if not re.fullmatch('[a-zA-Z0-9_-]+',run_id):
-        raise ValueError(run_id)
-    root=BASE/run_id
-    if stage=='prepare':
-        return prepare(root)
+def verified_registration(root):
     reg=read(root/'registration.json')
     for rel,sha in reg['files'].items():
         if digest((ROOT/rel).read_bytes())!=sha or digest((root/'frozen'/rel).read_bytes())!=sha:
@@ -159,6 +166,18 @@ def run(run_id,stage):
     for rel,sha in reg['archived'].items():
         if digest((PARENT/rel).read_bytes())!=sha:
             raise ValueError('archived flight changed: '+rel)
+    return reg
+
+
+def run(run_id,stage):
+    if not re.fullmatch('[a-zA-Z0-9_-]+',run_id):
+        raise ValueError(run_id)
+    root=BASE/run_id
+    if stage=='prepare':
+        return prepare(root)
+    reg=verified_registration(root)
+    if reg['methods']!=list(ARMS):
+        raise ValueError('not a contours trial')
     table={}
     fields={}
     for case in CASES:

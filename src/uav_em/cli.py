@@ -12,6 +12,9 @@ def main(argv=None):
     run = commands.add_parser('contours', help='new matched navigation trial')
     run.add_argument('run_id')
     run.add_argument('--stage', required=True, choices=['prepare','numeric','guided','audit','render','previous'])
+    delay = commands.add_parser('delay', help='matched 0, 1 and 2 second planning delays')
+    delay.add_argument('run_id')
+    delay.add_argument('--stage', required=True, choices=['prepare','numeric','audit','render'])
     review = commands.add_parser('contour-review', help='replay and evaluate recorded flights')
     review.add_argument('source')
     review.add_argument('run_id')
@@ -24,6 +27,9 @@ def main(argv=None):
     if args.command=='contours':
         from . import contour_trial
         return contour_trial.run(args.run_id,args.stage)
+    if args.command=='delay':
+        from . import delay_trial
+        return delay_trial.run(args.run_id,args.stage)
     if args.command=='contour-review':
         from . import contour_review
         return contour_review.run(args.source,args.run_id,args.stage)

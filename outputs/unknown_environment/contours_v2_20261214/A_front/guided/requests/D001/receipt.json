@@ -1,0 +1,1 @@
+{"answer":{"choice":["south","north"],"reason":"权重最高的代表峰在(53,73)，北路可能穿过较强区域。先精算南路，核查功率积分降幅能否抵消约3.99秒的绕行代价。","shape":"近圆形最可能，仍有斜向拉伸可能","trend":"强度以稳定为主，偏向上升，预计3秒内等值线略扩张"},"choice":["south","north"],"elapsed_s":223.36421251296997,"raw_sha":"5a40d4a6d7925ce2357779d508a150141bbfda249604f46d10a793472636a651","request":1,"timeout":false,"utc":"2026-12-14T06:29:16Z","valid":true}
